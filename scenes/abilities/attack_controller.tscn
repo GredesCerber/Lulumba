@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://tnpyot63hvsr"]
+
+[ext_resource type="Script" uid="uid://bi6y1tot7ewhk" path="res://scripts/abilities/attack_controller.gd" id="1_a6p2q"]
+[ext_resource type="PackedScene" uid="uid://cb3qlgd2mrmcy" path="res://scenes/abilities/attack.tscn" id="2_bnj1r"]
+
+[node name="attackcontrol" type="Node"]
+script = ExtResource("1_a6p2q")
+attack_ability = ExtResource("2_bnj1r")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

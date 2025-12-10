@@ -1,0 +1,115 @@
+[gd_scene load_steps=16 format=3 uid="uid://d0ph2hjvwgavh"]
+
+[ext_resource type="Script" path="res://scripts/actors/player_character.gd" id="1_44cfe"]
+[ext_resource type="PackedScene" path="res://scenes/abilities/attack_controller.tscn" id="2_dd465"]
+[ext_resource type="PackedScene" path="res://scenes/components/health_component.tscn" id="2_gadha"]
+[ext_resource type="Texture2D" path="res://art/characters/aldarkose/aldarkose_idle_1.png" id="4_vtbr1"]
+[ext_resource type="Texture2D" path="res://art/characters/aldarkose/aldarkose_idle_2.png" id="5_dvwlg"]
+[ext_resource type="Texture2D" path="res://art/characters/aldarkose/aldarkose_idle_3.png" id="6_68e0i"]
+[ext_resource type="Texture2D" path="res://art/characters/aldarkose/aldarkose_idle_4.png" id="7_rr3ex"]
+[ext_resource type="Texture2D" path="res://art/characters/aldarkose/aldarkose_idle_5.png" id="8_6fesy"]
+[ext_resource type="Texture2D" path="res://art/characters/aldarkose/aldarkose_idle_6.png" id="9_2k8ev"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gadha"]
+bg_color = Color(0.10747974, 0.10747974, 0.10747967, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o118k"]
+bg_color = Color(0.9685872, 5.679429e-06, 7.70092e-07, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.11858138, 0.11858138, 0.11858138, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_go3up"]
+radius = 24.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wyqjk"]
+radius = 7.0
+height = 32.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qnedo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_vtbr1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dvwlg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_68e0i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_rr3ex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_6fesy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2k8ev")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 7.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o118k"]
+radius = 9.0
+height = 32.0
+
+[node name="Aldarkose" type="CharacterBody2D" groups=["player"]]
+collision_layer = 0
+script = ExtResource("1_44cfe")
+
+[node name="HealthComponent" parent="." instance=ExtResource("2_gadha")]
+
+[node name="Abilities" type="Node" parent="."]
+
+[node name="AttackController" parent="Abilities" instance=ExtResource("2_dd465")]
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+offset_left = -12.0
+offset_top = 1.0
+offset_right = 12.0
+offset_bottom = 5.0
+pivot_offset = Vector2(12, 2)
+theme_override_styles/background = SubResource("StyleBoxFlat_gadha")
+theme_override_styles/fill = SubResource("StyleBoxFlat_o118k")
+max_value = 1.0
+value = 0.5
+show_percentage = false
+
+[node name="pickuparea" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="pickuparea"]
+position = Vector2(0, -16)
+shape = SubResource("CircleShape2D_go3up")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("CapsuleShape2D_wyqjk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -57)
+scale = Vector2(1.0477431, 0.99020386)
+sprite_frames = SubResource("SpriteFrames_qnedo")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="knighthurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="knighthurtbox"]
+position = Vector2(0, -16)
+shape = SubResource("CapsuleShape2D_o118k")
+
+[node name="graceperiod" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="area_entered" from="knighthurtbox" to="." method="_on_knighthurtbox_area_entered"]
+[connection signal="area_exited" from="knighthurtbox" to="." method="_on_knighthurtbox_area_exited"]
+[connection signal="timeout" from="graceperiod" to="." method="_on_graceperiod_timeout"]

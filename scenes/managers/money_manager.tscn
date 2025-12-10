@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://1dl433x5ywe8"]
+
+[ext_resource type="Script" uid="uid://b55uq44ikf0xo" path="res://scripts/managers/money_manager.gd" id="1_gcsvv"]
+
+[node name="moneymanager" type="Node"]
+script = ExtResource("1_gcsvv")

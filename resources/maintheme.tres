@@ -1,0 +1,48 @@
+[gd_resource type="Theme" load_steps=10 format=3 uid="uid://bcewoftjrk7ik"]
+
+[ext_resource type="Texture2D" uid="uid://bkuyuhxj0dumi" path="res://objects/ui_panel.png" id="1_3v3d4"]
+[ext_resource type="FontFile" uid="uid://55qjhaqi0axr" path="res://resources/MonsterFriendFore.otf" id="1_cbtb7"]
+[ext_resource type="Texture2D" uid="uid://3fgmgtu2gjef" path="res://scene/PBP-V2  копия.png" id="1_psgb4"]
+[ext_resource type="Texture2D" uid="uid://dtyfx8le85cg7" path="res://scene/PBP-V2.png" id="2_veeuq"]
+[ext_resource type="Texture2D" uid="uid://dk6i3fqxvah5w" path="res://scene/PBP-V2 (2).png" id="3_8eufu"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0g1ex"]
+texture = ExtResource("1_psgb4")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_272i2"]
+texture = ExtResource("2_veeuq")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gpvht"]
+texture = ExtResource("3_8eufu")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cwj5e"]
+texture = ExtResource("1_3v3d4")
+texture_margin_left = 11.215833
+texture_margin_top = 10.54018
+texture_margin_right = 10.945572
+texture_margin_bottom = 10.40505
+region_rect = Rect2(0, 0, 32.134018, 32)
+
+[resource]
+default_font = ExtResource("1_cbtb7")
+Button/colors/font_color = Color(0.96, 0.96, 0.96, 1)
+Button/colors/font_outline_color = Color(0.08468992, 0.08468992, 0.08468992, 1)
+Button/colors/font_pressed_color = Color(0.84, 0.84, 0.84, 1)
+Button/constants/outline_size = 4
+Button/styles/hover = SubResource("StyleBoxTexture_0g1ex")
+Button/styles/normal = SubResource("StyleBoxTexture_272i2")
+Button/styles/pressed = SubResource("StyleBoxTexture_gpvht")
+Label/constants/outline_size = 4
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_cwj5e")

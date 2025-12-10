@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3 uid="uid://b5yxgsd64qb37"]
+
+[ext_resource type="Script" path="res://scripts/items/coin.gd" id="1_je4cw"]
+[ext_resource type="Texture2D" path="res://art/items/coin/coin_1.png" id="1_s3apc"]
+[ext_resource type="Texture2D" path="res://art/items/coin/coin_2.png" id="3_hyi47"]
+[ext_resource type="Texture2D" path="res://art/items/coin/coin_3.png" id="4_osa5c"]
+[ext_resource type="Texture2D" path="res://art/items/coin/coin_4.png" id="5_ufjjf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_je4cw"]
+radius = 9.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6lxrr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_s3apc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hyi47")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_osa5c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ufjjf")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[node name="coin" type="Node2D"]
+script = ExtResource("1_je4cw")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_je4cw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.578125, 1.546875)
+sprite_frames = SubResource("SpriteFrames_6lxrr")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.531511
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

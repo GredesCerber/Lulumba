@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgf2m6n70kj8q"]
+
+[ext_resource type="Script" uid="uid://dd2jn6wb3vack" path="res://scripts/components/coin_drop_component.gd" id="1_0bshd"]
+[ext_resource type="PackedScene" uid="uid://b5yxgsd64qb37" path="res://scenes/items/coin.tscn" id="2_qmrdv"]
+
+[node name="coindropcomponent" type="Node"]
+script = ExtResource("1_0bshd")
+coin_scene = ExtResource("2_qmrdv")

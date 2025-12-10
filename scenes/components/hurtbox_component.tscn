@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://d27mskdgibu8u"]
+
+[ext_resource type="Script" uid="uid://d4ld7gffas2n4" path="res://scripts/components/hurtbox_component.gd" id="1_prfln"]
+
+[node name="hurtbox component" type="Area2D"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_prfln")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

@@ -1,0 +1,85 @@
+[gd_scene load_steps=12 format=3 uid="uid://rupea4blxux6"]
+
+[ext_resource type="Texture2D" path="res://art/props/shop/shop_anim.png" id="1_iuafe"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_iuafe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4p3p6"]
+size = Vector2(110, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_phbgv"]
+atlas = ExtResource("1_iuafe")
+region = Rect2(0, 0, 118, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uyq3k"]
+atlas = ExtResource("1_iuafe")
+region = Rect2(118, 0, 118, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wha2"]
+atlas = ExtResource("1_iuafe")
+region = Rect2(236, 0, 118, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brg4d"]
+atlas = ExtResource("1_iuafe")
+region = Rect2(354, 0, 118, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pd0vs"]
+atlas = ExtResource("1_iuafe")
+region = Rect2(472, 0, 118, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_prb2b"]
+atlas = ExtResource("1_iuafe")
+region = Rect2(590, 0, 118, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tartn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_phbgv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uyq3k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0wha2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brg4d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pd0vs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_prb2b")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iuafe"]
+size = Vector2(132, 22)
+
+[node name="shop" type="Area2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 5
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_iuafe")
+constant_linear_velocity = Vector2(0, 1.38)
+
+[node name="shopbox" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_4p3p6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, -21.500002)
+scale = Vector2(1, 1.0078125)
+sprite_frames = SubResource("SpriteFrames_tartn")
+animation = &"new_animation"
+autoplay = "new_animation"
+frame = 5
+frame_progress = 0.9130071
+
+[node name="shopmenu" type="CollisionShape2D" parent="."]
+position = Vector2(0, 55)
+shape = SubResource("RectangleShape2D_iuafe")
